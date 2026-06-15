@@ -1,0 +1,89 @@
+{
+  "check_interval_minutes": 720,
+
+  "scoring": {
+    "enabled": true,
+    "threshold": 7,
+    "model": "llama3.2"
+  },
+
+  "email": {
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 465,
+    "from_email": "your@gmail.com",
+    "password": "xxxx xxxx xxxx xxxx",
+    "to_email": "your@gmail.com"
+  },
+
+  "searches": {
+    "weworkremotely": {
+      "enabled": true,
+      "keywords_include": ["php", "symfony", "laravel", "backend", "api"],
+      "keywords_exclude": ["junior", "wordpress only", ".NET"],
+      "note": "Filters the general WWR RSS feed by these keywords"
+    },
+    "larajobs": {
+      "enabled": true,
+      "keywords_include": ["laravel", "symfony", "php", "backend"],
+      "keywords_exclude": ["junior", ".NET"],
+      "note": "Official Laravel job board — RSS feed"
+    },
+    "workingnomads": {
+      "enabled": true,
+      "keywords_include": ["php", "laravel", "symfony", "backend engineer", "software engineer"],
+      "keywords_exclude": ["junior", ".NET"],
+      "note": "Working Nomads JSON API"
+    },
+    "remoteok": {
+      "enabled": true,
+      "keywords_include": ["php", "laravel", "symfony", "backend", "software engineer"],
+      "keywords_exclude": ["junior", ".NET"],
+      "note": "RemoteOK public API"
+    },
+    "himalayas": {
+      "enabled": true,
+      "query": "php laravel symfony",
+      "keywords_include": ["php", "laravel", "symfony", "backend", "software engineer"],
+      "keywords_exclude": ["junior", ".NET"],
+      "note": "Himalayas.app RSS"
+    },
+    "remotive": {
+      "enabled": true,
+      "keywords_include": ["php", "laravel", "symfony", "backend", "software engineer"],
+      "keywords_exclude": ["junior", ".NET"],
+      "note": "Remotive RSS — software-development category"
+    },
+    "jobicy": {
+      "enabled": true,
+      "keywords_include": ["php", "laravel", "symfony", "backend", "software engineer"],
+      "keywords_exclude": ["junior", ".NET"],
+      "note": "Jobicy API — uses first 3 keywords as tags"
+    },
+    "jobsfordev": {
+      "enabled": true,
+      "keywords_include": ["php", "laravel", "symfony", "backend", "software engineer"],
+      "keywords_exclude": ["junior", ".NET"],
+      "note": "Jobsfor.dev RSS"
+    },
+    "reddit": {
+      "enabled": true,
+      "subreddits": ["forhire", "freelance", "remotework", "phpcommunity"],
+      "keywords_include": ["php", "laravel", "symfony", "backend", "api", "developer", "engineer"],
+      "keywords_exclude": ["junior", "unpaid", "spec work"],
+      "flair_filter": ["[FOR HIRE]", "[HIRING]"],
+      "note": "Reddit — looks for hiring/for hire posts in these subreddits"
+    },
+    "linkedin": {
+      "enabled": true,
+      "run_locally_only": false,
+      "queries": [
+        "php laravel backend developer remote",
+        "symfony backend engineer remote",
+        "senior php developer remote"
+      ],
+      "keywords_include": ["php", "laravel", "symfony", "backend", "software engineer"],
+      "keywords_exclude": ["junior", ".NET"],
+      "note": "LinkedIn guest API — set run_locally_only: true if you get 429 errors from Docker"
+    }
+  }
+}

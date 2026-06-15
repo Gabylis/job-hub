@@ -1,0 +1,28 @@
+services:
+
+  scraper:
+    build: ./scraper
+    restart: unless-stopped
+    volumes:
+      - jobhub_data:/data
+      - ./scraper/config.json:/app/config.json:ro
+    environment:
+      - DB_PATH=/data/jobs.db
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=llama3.2
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    ports:
+      - "5001:5000"
+    volumes:
+      - jobhub_data:/data
+    environment:
+      - DB_PATH=/data/jobs.db
+    depends_on:
+      - scraper
+
+volumes:
+  jobhub_data:
+    driver: local
